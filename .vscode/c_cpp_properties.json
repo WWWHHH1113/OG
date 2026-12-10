@@ -1,0 +1,28 @@
+{
+  // C/C++ 扩展（ms-vscode.cpptools）的 IntelliSense 配置。
+  // 编译与链接走 MinGW g++ + 动态 freeglut（-lfreeglut），
+  // 所以 compilerPath 也指向 g++，系统头文件（stdio.h、GL/freeglut.h 等）
+  // 由扩展直接向编译器查询，无需再手工列 third_party 的私有头文件。
+  "version": 4,
+  "configurations": [
+    {
+      "name": "MinGW-w64 (g++ 14.2.0, freeglut 动态链接)",
+      "compilerPath": "D:/study/mingw64/bin/g++.exe",
+      "intelliSenseMode": "windows-gcc-x64",
+      "cStandard": "c17",
+      "cppStandard": "c++17",
+      "includePath": ["${workspaceFolder}/**"],
+      "defines": [],
+      "compilerArgs": ["-Wall", "-Wextra"],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/L0_experiment",
+          "${workspaceFolder}/chapter_2",
+          "${workspaceFolder}/src"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      }
+    }
+  ],
+  "env": {}
+}

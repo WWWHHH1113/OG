@@ -1,0 +1,71 @@
+{
+  // 调试配置。C / C++ 程序走 cppdbg + MinGW 的 gdb；
+  // 断点、单步、查看变量都由 ms-vscode.cpptools 提供。
+  //
+  // 产物路径与 tasks.json 一致：<源目录>/output/<源文件名>.exe
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // 最常用：F5 自动先编译当前 .C / .c，再用 gdb 启动
+      "name": "C/C++: 调试当前文件（先编译）",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${fileDirname}/output/${fileBasenameNoExtension}.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${fileDirname}",
+      // 动态链接了 freeglut，运行时需要 D:\study\mingw64\bin\freeglut.dll
+      "environment": [
+        { "name": "PATH", "value": "D:\\study\\mingw64\\bin;${env:PATH}" }
+      ],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "D:/study/mingw64/bin/gdb.exe",
+      "setupCommands": [
+        { "description": "启用整齐打印（STL 等）", "text": "-enable-pretty-printing", "ignoreFailures": true },
+        { "description": "汇编窗口使用 Intel 语法", "text": "-gdb-set disassembly-flavor intel", "ignoreFailures": true }
+      ],
+      "preLaunchTask": "构建：编译当前文件 → 源同级 output/"
+    },
+    {
+      // 已经编译好 <源目录>/output/<源文件名>.exe 时直接用，跳过编译
+      "name": "C/C++: 调试已编译产物（不重新编译）",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${fileDirname}/output/${fileBasenameNoExtension}.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${fileDirname}",
+      "environment": [
+        { "name": "PATH", "value": "D:\\study\\mingw64\\bin;${env:PATH}" }
+      ],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "D:/study/mingw64/bin/gdb.exe",
+      "setupCommands": [
+        { "description": "启用整齐打印（STL 等）", "text": "-enable-pretty-printing", "ignoreFailures": true },
+        { "description": "汇编窗口使用 Intel 语法", "text": "-gdb-set disassembly-flavor intel", "ignoreFailures": true }
+      ]
+    },
+    {
+      "name": "Python: 当前文件",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "python": "${command:python.interpreterPath}",
+      "justMyCode": true
+    },
+    {
+      "name": "PDF→MD: 01_pdf2md.py（全量续跑）",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/01_pdf2md.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "python": "${command:python.interpreterPath}",
+      "justMyCode": true
+    }
+  ]
+}

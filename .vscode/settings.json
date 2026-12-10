@@ -1,0 +1,140 @@
+{
+  // ==========================================================================
+  //  00_CG · VSCode 工作区配置（C + OpenGL 学习）
+  //
+  //  工具链：MinGW-w64 g++ 14.2.0  → D:\study\mingw64
+  //          gdb 14.2              → D:\study\mingw64\bin\gdb.exe
+  //          freeglut              → MinGW 自带（动态链接 -lfreeglut）
+  //
+  //  为什么选 freeglut：教材《计算机图形学基础（OpenGL版）》的示例基于 GLUT，
+  //  freeglut 是 GLUT 的现代替代，函数名与调用方式完全一致，课本代码几乎照抄。
+  //
+  //  产物约定（唯一规则）：exe 一律进「源文件同级 output/」，例如
+  //    L0_experiment/第三次实验11.8/L08.C → …/第三次实验11.8/output/L08.exe
+  //    chapter_2/01_hello_triangle/xxx.c  → …/01_hello_triangle/output/xxx.exe
+  //
+  //  一条命令即可编译（任务「构建：编译当前文件 → 源同级 output/」已封装）：
+  //    g++ xxx.C -o output/xxx.exe -lfreeglut -lopengl32 -lglu32 -Wall -Wextra -g -O0
+  // ==========================================================================
+
+  // ------------------------------- C / C++ -------------------------------
+  "C_Cpp.default.compilerPath": "D:/study/mingw64/bin/g++.exe",
+  "C_Cpp.default.intelliSenseMode": "windows-gcc-x64",
+  "C_Cpp.default.cStandard": "c17",
+  "C_Cpp.default.cppStandard": "c++17",
+  "C_Cpp.default.includePath": ["${workspaceFolder}/**"],
+  // 动态链接 freeglut，不能再定义 FREEGLUT_STATIC：
+  // 该宏会让头文件按静态库方式声明，链接期转而去找 __imp_ 符号而失败
+  "C_Cpp.default.defines": [],
+  "C_Cpp.errorSquiggles": "enabled",
+  "C_Cpp.autocompleteAddParentheses": true,
+  "C_Cpp.intelliSenseCacheSize": 512,
+
+  // ------------------------------ Python（副） ------------------------------
+  // 本目录同时留有 01_pdf2md.py（PDF→Markdown），沿用上级工程的 yolov26 环境。
+  "python.defaultInterpreterPath": "D:\\anaconda3\\envs\\yolov26\\python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.extraPaths": ["."],
+  "python.testing.pytestEnabled": false,
+  "python.testing.unittestEnabled": false,
+
+  // ---------------------------- 编辑 / 格式化 ----------------------------
+  "editor.formatOnSave": false,
+  "editor.rulers": [100, 120],
+  "editor.renderWhitespace": "boundary",
+  "editor.stickyScroll.enabled": true,
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "[c]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "files.trimTrailingWhitespace": false
+  },
+
+  // ---------------------------- 文件 / 编码 ----------------------------
+  "files.encoding": "utf8",
+  "files.autoGuessEncoding": true,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.associations": {
+    "*.h": "c",
+    "*.IPYNB": "jupyter-notebook"
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/.ipynb_checkpoints": true,
+    "**/.ruff_cache": true,
+    // 注意：不要在这里隐藏 **/output，产物需要在资源管理器里看得见
+    // （搜索/文件监听的排除在 search.exclude、files.watcherExclude 里，不影响显示）
+    // 旧 .build 产物目录，保留隐藏以免旧 exe 干扰
+    "**/.build": true,
+    // OCR 页级缓存：数百个 p0000.json
+    "**/_pdf_work/ocr_cache": true
+  },
+  "files.watcherExclude": {
+    "**/output/**": true,
+    "**/.build/**": true,
+    "**/_pdf_work/**": true,
+    "**/*.pdf": true
+  },
+  "search.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/output": true,
+    "**/.build": true,
+    "**/_pdf_work": true,
+    "**/*.pdf": true,
+    // 第三方预编译库不参与搜索（头文件仍可 Ctrl+点击跳转）
+    "**/third_party/freeglut/lib": true,
+    "**/third_party/freeglut/bin": true
+  },
+
+  // ------------------------------ 集成终端 ------------------------------
+  "terminal.integrated.cwd": "${workspaceFolder}",
+  "terminal.integrated.scrollback": 10000,
+  "terminal.integrated.env.windows": {
+    // 把 MinGW 放到 PATH 最前面，终端里可直接敲 gcc / gdb
+    "PATH": "D:\\study\\mingw64\\bin;${env:PATH}",
+    // 中文输出不乱码
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONUTF8": "1",
+    "KMP_DUPLICATE_LIB_OK": "TRUE",
+    "PYTHONPATH": "${workspaceFolder}",
+    "OMP_NUM_THREADS": "2",
+    "ORT_NUM_THREADS": "2"
+  },
+
+  // ------------------------------- Jupyter -------------------------------
+  "jupyter.notebookFileRoot": "${workspaceFolder}",
+  "jupyter.askForKernelRestart": false,
+  "notebook.output.textLineLimit": 80,
+
+  // ------------------------------ Code Runner ------------------------------
+  // 教训：默认设置下，只要编辑器里有选中文本，Code Runner 就只把“选中的内容”
+  // 写进 tempCodeRunnerFile.c。选中半个字 → 生成 1 个字符的源文件 → 编译报错。
+  // 打开 ignoreSelection 后，永远运行整个文件。
+  "code-runner.ignoreSelection": true,
+  "code-runner.saveFileBeforeRun": true,
+  "code-runner.runInTerminal": true,
+  "code-runner.fileDirectoryAsCwd": true,
+  "code-runner.clearPreviousOutput": true,
+  // 不要用 Code Runner 自带的 gcc 命令（缺 -lfreeglut 等链接参数），
+  // 统一走 .vscode/build_one.bat：编译到源同级 output/，再运行。
+  // .C 在 VS Code 里归 cpp，所以 c 与 cpp 两个语言都要映射。
+  //
+  // 注意：这里不能再写 "cmd /c ..."。本目录路径含中文，Code Runner 会自动给
+  // $fullFileName 再套一层引号，得到 cmd /c "bat" ""src"" run —— 整行超过两个
+  // 引号，cmd 走「去掉首尾各一个引号」的老规则把命令拆坏，报
+  //   The filename, directory name, or volume label syntax is incorrect.
+  // Code Runner 本来就跑在终端里（runInTerminal），终端已经是 shell，无需再套 cmd。
+  "code-runner.executorMap": {
+    "c": "\"$workspaceRoot\\.vscode\\build_one.bat\" \"$fullFileName\" run",
+    "cpp": "\"$workspaceRoot\\.vscode\\build_one.bat\" \"$fullFileName\" run"
+  }
+}

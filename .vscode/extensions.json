@@ -1,0 +1,23 @@
+{
+  // 打开本工作区时 VSCode 会提示安装以下扩展
+  "recommendations": [
+    // ---- C/C++ 核心：IntelliSense + cppdbg 调试（写 OpenGL 必需的唯一扩展）----
+    "ms-vscode.cpptools",
+
+    // ---- Python：目录里还有 01_pdf2md.py ----
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+
+    // ---- 笔记本：CG.IPYNB（PyOpenGL 版示例，可与 C 版对照）----
+    "ms-toolsai.jupyter",
+    "ms-toolsai.jupyter-renderers",
+
+    // ---- OCR 产物的 Markdown 阅读 ----
+    "yzhang.markdown-all-in-one",
+
+    // ---- 终端脚本 ----
+    "ms-vscode.powershell"
+  ],
+  "unwantedRecommendations": []
+}

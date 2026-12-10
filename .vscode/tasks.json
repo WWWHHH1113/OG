@@ -1,0 +1,126 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "构建：编译当前文件 → 源同级 output/",
+            "type": "shell",
+            "command": "\"${workspaceFolder}\\.vscode\\build_one.bat\" \"${file}\"",
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true,
+                "echo": true
+            }
+        },
+        {
+            "label": "运行：编译并运行当前文件",
+            "type": "shell",
+            "command": "\"${workspaceFolder}\\.vscode\\build_one.bat\" \"${file}\" run",
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": false,
+                "echo": true
+            }
+        },
+        {
+            "label": "环境自检：g++ / gdb / freeglut",
+            "type": "process",
+            "command": "${command:python.interpreterPath}",
+            "args": [
+                "-c",
+                "import pathlib, subprocess\nfor name, path in (('g++', r'D:\\study\\mingw64\\bin\\g++.exe'), ('gdb', r'D:\\study\\mingw64\\bin\\gdb.exe')):\n    p = pathlib.Path(path)\n    if not p.exists():\n        print(f'{name:6s}: missing {path}')\n        continue\n    out = subprocess.run([str(p), '--version'], capture_output=True, text=True, encoding='utf-8', errors='replace').stdout.splitlines()\n    print(f'{name:6s}:', out[0] if out else '(no version)')\nfor path in (r'D:\\study\\mingw64\\x86_64-w64-mingw32\\include\\GL\\freeglut.h', r'D:\\study\\mingw64\\x86_64-w64-mingw32\\lib\\libfreeglut.dll.a', r'D:\\study\\mingw64\\bin\\freeglut.dll'):\n    p = pathlib.Path(path)\n    print(f'{p.name:16s}', 'OK' if p.exists() else f'MISSING {path}')"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true,
+                "echo": true
+            }
+        },
+        {
+            "label": "清理：删除当前文件的 exe 产物",
+            "type": "process",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "if exist \"${fileDirname}\\output\\${fileBasenameNoExtension}.exe\" (del /q \"${fileDirname}\\output\\${fileBasenameNoExtension}.exe\" & echo deleted ${fileBasenameNoExtension}.exe) else (echo nothing to clean)"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true,
+                "echo": true
+            }
+        },
+        {
+            "label": "PDF→MD：全量转换（续跑）",
+            "type": "process",
+            "command": "${command:python.interpreterPath}",
+            "args": [
+                "01_pdf2md.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true,
+                "echo": true
+            }
+        },
+        {
+            "type": "cppbuild",
+            "label": "C/C++: g++.exe 生成活动文件",
+            "command": "D:/study/mingw64/bin/g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "${file}",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe",
+                "-Wall",
+                "-Wextra"
+            ],
+            "options": {
+                "cwd": "D:/study/mingw64/bin"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "调试器生成的任务。"
+        }
+    ]
+}
